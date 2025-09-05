@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Pembelajaran: Komputer di Sekitarmu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Comic Neue', cursive;
+            background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+            min-height: 100vh;
+        }
+        
+        .tech-card {
+            background: linear-gradient(145deg, #f0fdf4, #dcfce7);
+            border: 3px solid #10b981;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.2);
+        }
+        
+        .computer-icon {
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .zoom-hover {
+            transition: transform 0.3s ease;
+        }
+        
+        .zoom-hover:hover {
+            transform: scale(1.05);
+        }
+        
+        .slide-enter {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #10b981, #059669);
+            transition: width 0.5s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(145deg, #10b981, #059669);
+            border: 2px solid #047857;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(145deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .activity-card {
+            background: white;
+            border: 2px solid #10b981;
+            transition: all 0.3s ease;
+        }
+        
+        .activity-card:hover {
+            border-color: #059669;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+        }
+        
+        .correct-answer {
+            background: linear-gradient(145deg, #dcfce7, #bbf7d0);
+            border-color: #10b981;
+        }
+        
+        .wrong-answer {
+            background: linear-gradient(145deg, #fef2f2, #fecaca);
+            border-color: #ef4444;
+        }
+        
+        .pulse-animation {
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .celebration {
+            animation: celebrate 0.6s ease-out;
+        }
+        
+        @keyframes celebrate {
+            0% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.2) rotate(-5deg); }
+            50% { transform: scale(1.3) rotate(5deg); }
+            75% { transform: scale(1.1) rotate(-2deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        
+        .glow {
+            animation: glow 1s ease-in-out;
+        }
+        
+        @keyframes glow {
+            0% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.8), 0 0 30px rgba(16, 185, 129, 0.4); }
+            100% { box-shadow: 0 0 5px rgba(16, 185, 129, 0.3); }
+        }
+        
+        .confetti {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .confetti::before {
+            content: '🎉✨🌟💫⭐🎊';
+            position: absolute;
+            top: -20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 2rem;
+            animation: confetti-fall 2s ease-out;
+            pointer-events: none;
+        }
+        
+        @keyframes confetti-fall {
+            0% { 
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% { 
+                opacity: 1;
+            }
+            90% { 
+                opacity: 1;
+            }
+            100% { 
+                transform: translateY(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .sparkle {
+            position: relative;
+        }
+        
+        .sparkle::after {
+            content: '✨';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            animation: sparkle 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { 
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% { 
+                transform: scale(1) rotate(180deg);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+    <div id="app" class="min-h-screen">
+        <!-- Progress Bar -->
+        <div class="fixed top-0 left-0 w-full bg-white/20 h-2 z-50">
+            <div id="progressBar" class="progress-bar h-full w-0"></div>
+        </div>
+        
+        <!-- Main Container -->
+        <div class="container mx-auto px-4 py-8 pt-12">
+            <!-- S0: Onboarding -->
+            <div id="s0" class="section active">
+                <div class="max-w-2xl mx-auto tech-card rounded-3xl p-8 text-center">
+                    <div class="computer-icon text-6xl mb-6">🌍</div>
+                    <h1 class="text-3xl font-bold text-green-800 mb-6">Selamat Datang di Pembelajaran Komputer di Sekitarmu!</h1>
+                    
+                    <div class="mb-8">
+                        <label class="block text-lg font-semibold text-green-700 mb-3">Siapa nama kamu?</label>
+                        <input type="text" id="studentName" class="w-full p-4 rounded-xl border-2 border-green-300 focus:border-green-500 focus:outline-none text-lg text-center" placeholder="Masukkan nama kamu di sini...">
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-xl p-6 mb-8">
+                        <h3 class="text-lg font-semibold text-green-800 mb-3">🎯 Apa yang akan kita pelajari?</h3>
+                        <div class="text-left space-y-2 text-green-700">
+                            <p>• Komputer di sekolah dan rumah 🏠</p>
+                            <p>• Teknologi di tempat umum 🏪</p>
+                            <p>• Perangkat digital sehari-hari 📱</p>
+                            <p>• Cara komputer membantu hidup kita 🤝</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="startLearning()" class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg zoom-hover">
+                        🚀 Mulai Eksplorasi!
+                    </button>
+                </div>
+            </div>
+
+            <!-- S1: Activation -->
+            <div id="s1" class="section hidden">
+                <div class="max-w-2xl mx-auto tech-card rounded-3xl p-8 text-center slide-enter">
+                    <div class="text-6xl mb-6">🔍</div>
+                    <h2 class="text-2xl font-bold text-green-800 mb-6">Mari Kita Amati!</h2>
+                    
+                    <div class="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-6 mb-8">
+                        <p class="text-xl text-green-700 leading-relaxed">
+                            Coba lihat sekeliling kamu! 👀<br><br>
+                            Berapa banyak perangkat komputer yang kamu gunakan hari ini? 🤔<br><br>
+                            Dari bangun tidur sampai tidur lagi, komputer ada di mana-mana! 🌟<br><br>
+                            Ayo kita jelajahi bersama! 🗺️
+                        </p>
+                    </div>
+                    
+                    <div class="flex gap-4 justify-center">
+                        <button onclick="previousSection()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            ← Kembali
+                        </button>
+                        <button onclick="nextSection()" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            Lanjut →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S2: Mini-Lesson -->
+            <div id="s2" class="section hidden">
+                <div class="max-w-4xl mx-auto">
+                    <div class="tech-card rounded-3xl p-8 slide-enter">
+                        <div class="text-center mb-8">
+                            <h2 class="text-2xl font-bold text-green-800">Komputer di Sekitarmu</h2>
+                            <p class="text-green-600 mt-2">Slide <span id="slideNumber">1</span> dari 15</p>
+                        </div>
+                        
+                        <div id="slideContent" class="min-h-96">
+                            <!-- Slide content will be populated by JavaScript -->
+                        </div>
+                        
+                        <div class="flex justify-between items-center mt-8">
+                            <button onclick="previousSlide()" id="prevSlideBtn" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover disabled:opacity-50 disabled:cursor-not-allowed">
+                                ← Slide Sebelumnya
+                            </button>
+                            <div class="flex space-x-2">
+                                <!-- Slide indicators will be populated by JavaScript -->
+                                <div id="slideIndicators"></div>
+                            </div>
+                            <button onclick="nextSlide()" id="nextSlideBtn" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                Slide Selanjutnya →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S3: Interactive Activity 1 -->
+            <div id="s3" class="section hidden">
+                <div class="max-w-4xl mx-auto tech-card rounded-3xl p-8 slide-enter">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-green-800">🎯 Aktivitas 1: Tebak Lokasi Komputer</h2>
+                        <p class="text-green-600 mt-2">Cocokkan perangkat dengan tempat yang tepat!</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-lg font-semibold text-green-700 mb-3">Pilih Level:</label>
+                        <div class="flex gap-4 justify-center">
+                            <button onclick="setActivity1Level('easy')" class="level-btn bg-green-400 hover:bg-green-500 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                😊 Mudah
+                            </button>
+                            <button onclick="setActivity1Level('medium')" class="level-btn bg-yellow-500 hover:bg-yellow-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                🤔 Sedang
+                            </button>
+                            <button onclick="setActivity1Level('hard')" class="level-btn bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                🔥 Sukar
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="activity1Content" class="min-h-96">
+                        <p class="text-center text-green-600 text-lg">Pilih level untuk memulai aktivitas!</p>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <button onclick="previousSection()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            ← Kembali
+                        </button>
+                        <button onclick="nextSection()" id="activity1NextBtn" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover opacity-50 cursor-not-allowed" disabled>
+                            Lanjut →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S4: Interactive Activity 2 -->
+            <div id="s4" class="section hidden">
+                <div class="max-w-4xl mx-auto tech-card rounded-3xl p-8 slide-enter">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-green-800">🎮 Aktivitas 2: Simulasi Penggunaan Komputer</h2>
+                        <p class="text-green-600 mt-2">Ikuti skenario penggunaan komputer sehari-hari!</p>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-lg font-semibold text-green-700 mb-3">Pilih Skenario:</label>
+                        <div class="flex gap-4 justify-center flex-wrap">
+                            <button onclick="setActivity2Scenario('school')" class="scenario-btn bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                🏫 Hari Sekolah
+                            </button>
+                            <button onclick="setActivity2Scenario('shopping')" class="scenario-btn bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                🛒 Berbelanja
+                            </button>
+                            <button onclick="setActivity2Scenario('travel')" class="scenario-btn bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                                🚗 Bepergian
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="activity2Content" class="min-h-96">
+                        <p class="text-center text-green-600 text-lg">Pilih skenario untuk memulai simulasi!</p>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <button onclick="previousSection()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            ← Kembali
+                        </button>
+                        <button onclick="nextSection()" id="activity2NextBtn" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover opacity-50 cursor-not-allowed" disabled>
+                            Lanjut →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S5: Reflection -->
+            <div id="s5" class="section hidden">
+                <div class="max-w-2xl mx-auto tech-card rounded-3xl p-8 slide-enter">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">💭</div>
+                        <h2 class="text-2xl font-bold text-green-800">Refleksi</h2>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-green-50 rounded-xl p-6">
+                            <h3 class="text-lg font-semibold text-green-800 mb-4">Mari kita renungkan pembelajaran hari ini:</h3>
+                            
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-green-700 font-medium mb-2">1. Sebutkan 5 tempat di mana kamu menemukan komputer:</label>
+                                    <textarea class="w-full p-3 rounded-lg border-2 border-green-300 focus:border-green-500 focus:outline-none" rows="3" placeholder="Contoh: Sekolah, rumah, minimarket..."></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-green-700 font-medium mb-2">2. Bagaimana komputer membantu kegiatan sehari-hari kamu?</label>
+                                    <textarea class="w-full p-3 rounded-lg border-2 border-green-300 focus:border-green-500 focus:outline-none" rows="3" placeholder="Tuliskan bagaimana komputer memudahkan hidup kamu..."></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-green-700 font-medium mb-2">3. Apa yang akan terjadi jika tidak ada komputer di sekitar kita?</label>
+                                    <textarea class="w-full p-3 rounded-lg border-2 border-green-300 focus:border-green-500 focus:outline-none" rows="3" placeholder="Bayangkan dunia tanpa komputer..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <button onclick="previousSection()" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            ← Kembali
+                        </button>
+                        <button onclick="nextSection()" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                            Lanjut ke Kuis →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S6: Assessment -->
+            <div id="s6" class="section hidden">
+                <div class="max-w-3xl mx-auto tech-card rounded-3xl p-8 slide-enter">
+                    <div class="text-center mb-8">
+                        <div class="text-6xl mb-4">📝</div>
+                        <h2 class="text-2xl font-bold text-green-800">Kuis Evaluasi</h2>
+                        <p class="text-green-600 mt-2">Soal <span id="questionNumber">1</span> dari 10</p>
+                    </div>
+                    
+                    <div id="quizContent" class="min-h-96">
+                        <!-- Quiz content will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="flex justify-between items-center mt-8">
+                        <button onclick="previousQuestion()" id="prevQuestionBtn" class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover disabled:opacity-50 disabled:cursor-not-allowed">
+                            ← Soal Sebelumnya
+                        </button>
+                        <div class="text-center">
+                            <p class="text-green-700 font-medium">Skor: <span id="currentScore">0</span>/10</p>
+                        </div>
+                        <button onclick="nextQuestion()" id="nextQuestionBtn" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover opacity-50 cursor-not-allowed" disabled>
+                            Soal Selanjutnya →
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- S7: Wrap-up -->
+            <div id="s7" class="section hidden">
+                <div class="max-w-2xl mx-auto tech-card rounded-3xl p-8 text-center slide-enter">
+                    <div class="text-6xl mb-6">🎉</div>
+                    <h2 class="text-2xl font-bold text-green-800 mb-6">Selamat! Pembelajaran Selesai</h2>
+                    
+                    <div id="finalResults" class="mb-8">
+                        <!-- Results will be populated by JavaScript -->
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-xl p-6 mb-8">
+                        <h3 class="text-lg font-semibold text-green-800 mb-4">🌟 Rangkuman Pembelajaran:</h3>
+                        <div class="text-left space-y-2 text-green-700">
+                            <p>• <strong>Rumah:</strong> <strong>Smartphone</strong>, <strong>laptop</strong>, <strong>smart TV</strong>, <strong>AC digital</strong></p>
+                            <p>• <strong>Sekolah:</strong> <strong>Absensi digital</strong>, <strong>proyektor</strong>, <strong>lab komputer</strong></p>
+                            <p>• <strong>Tempat Umum:</strong> <strong>ATM</strong>, <strong>kasir digital</strong>, <strong>transportasi online</strong></p>
+                            <p>• <strong>Hiburan:</strong> <strong>Game console</strong>, <strong>streaming</strong>, <strong>media sosial</strong></p>
+                            <p>• <strong>Kesehatan:</strong> <strong>Alat medis digital</strong>, <strong>aplikasi kesehatan</strong></p>
+                            <p>• <strong>Transportasi:</strong> <strong>GPS</strong>, <strong>tiket digital</strong>, <strong>ojek online</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="text-green-700 text-lg mb-8">
+                        <p class="font-semibold">Komputer ada di mana-mana! 🌍</p>
+                        <p>Sekarang kamu tahu betapa pentingnya teknologi dalam kehidupan sehari-hari!</p>
+                    </div>
+                    
+                    <button onclick="restartModule()" class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg zoom-hover">
+                        🔄 Ulangi Pembelajaran
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSection = 0;
+        let currentSlide = 0;
+        let currentQuestion = 0;
+        let studentName = '';
+        let quizScore = 0;
+        let quizAnswers = [];
+        let activity1Completed = false;
+        let activity2Completed = false;
+        let activity2Scenarios = {
+            school: false,
+            shopping: false,
+            travel: false
+        };
+        let activity1Levels = {
+            easy: false,
+            medium: false,
+            hard: false
+        };
+        
+        // Slide content
+        const slides = [
+            {
+                title: "Komputer di Mana-mana! 🌍",
+                content: `
+                    <div class="text-center">
+                        <div class="text-8xl mb-6">🌍</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-4">Komputer ada di sekitar kita setiap hari!</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+                            <div class="bg-white rounded-xl p-4 border-2 border-green-300">
+                                <div class="text-3xl mb-2">🏠</div>
+                                <p class="font-semibold text-green-700">Di Rumah</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-green-300">
+                                <div class="text-3xl mb-2">🏫</div>
+                                <p class="font-semibold text-green-700">Di Sekolah</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-green-300">
+                                <div class="text-3xl mb-2">🏪</div>
+                                <p class="font-semibold text-green-700">Di Toko</p>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border-2 border-green-300">
+                                <div class="text-3xl mb-2">🚗</div>
+                                <p class="font-semibold text-green-700">Di Jalan</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 bg-green-50 rounded-xl p-4">
+                            <p class="text-green-700 text-lg">Mari kita jelajahi satu per satu! 🔍</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Komputer di Rumah 🏠",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🏠</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Perangkat Digital di Rumahmu</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">📱</div>
+                                <p class="font-semibold text-green-700"><strong>Smartphone</strong></p>
+                                <p class="text-sm text-green-600"><strong>Komunikasi</strong>, game, foto</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">💻</div>
+                                <p class="font-semibold text-green-700"><strong>Laptop/PC</strong></p>
+                                <p class="text-sm text-green-600"><strong>Belajar</strong>, kerja, hiburan</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">📺</div>
+                                <p class="font-semibold text-green-700"><strong>Smart TV</strong></p>
+                                <p class="text-sm text-green-600"><strong>Netflix</strong>, <strong>YouTube</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">❄️</div>
+                                <p class="font-semibold text-green-700"><strong>AC Digital</strong></p>
+                                <p class="text-sm text-green-600">Kontrol <strong>suhu otomatis</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">🎮</div>
+                                <p class="font-semibold text-green-700"><strong>Game Console</strong></p>
+                                <p class="text-sm text-green-600"><strong>PlayStation</strong>, <strong>Xbox</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">🔊</div>
+                                <p class="font-semibold text-green-700"><strong>Smart Speaker</strong></p>
+                                <p class="text-sm text-green-600"><strong>Alexa</strong>, <strong>Google Home</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Komputer di Sekolah 🏫",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🏫</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi di Sekolahmu</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">✋</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Absensi Digital</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Scan kartu</strong> atau <strong>sidik jari</strong> untuk absen masuk dan pulang sekolah</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">📽️</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Proyektor Digital</strong></h4>
+                                <p class="text-green-700 text-sm">Menampilkan <strong>materi pelajaran</strong> dari laptop guru</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">💻</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Lab Komputer</strong></h4>
+                                <p class="text-green-700 text-sm">Belajar <strong>Microsoft Office</strong>, <strong>coding</strong>, dan <strong>internet</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">📚</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Perpustakaan Digital</strong></h4>
+                                <p class="text-green-700 text-sm">Sistem <strong>pencarian buku</strong> dan <strong>peminjaman otomatis</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Komputer di Minimarket 🏪",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🏪</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi Saat Berbelanja</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">💳</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Kasir Digital</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Scan barcode</strong>, hitung total, <strong>cetak struk otomatis</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">📱</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Pembayaran Digital</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>QRIS</strong>, <strong>GoPay</strong>, <strong>OVO</strong>, <strong>Dana</strong> untuk bayar tanpa uang tunai</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">📊</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Sistem Inventori</strong></h4>
+                                <p class="text-green-700 text-sm">Melacak <strong>stok barang</strong> secara <strong>real-time</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🛒</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Self-Checkout</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Scan dan bayar sendiri</strong> tanpa antri kasir</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Transportasi Online 🚗",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🚗</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi Transportasi</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🗺️</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>GPS Navigation</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Google Maps</strong> menunjukkan <strong>jalan tercepat</strong> ke tujuan</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🏍️</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Ojek Online</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Gojek</strong>, <strong>Grab</strong> untuk pesan ojek dari aplikasi</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🎫</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Tiket Digital</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>E-ticket</strong> kereta, pesawat, bus tanpa kertas</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">💳</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Kartu Elektronik</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Tap kartu</strong> untuk naik <strong>TransJakarta</strong>, <strong>KRL</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "ATM dan Perbankan 🏦",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🏦</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi Perbankan</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🏧</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>ATM</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Ambil uang</strong>, <strong>transfer</strong>, <strong>cek saldo</strong> 24 jam</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">📱</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Mobile Banking</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>BCA Mobile</strong>, <strong>Mandiri Online</strong> untuk transaksi</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">💳</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Kartu Debit</strong></h4>
+                                <p class="text-green-700 text-sm">Bayar dengan <strong>gesek</strong> atau <strong>tap kartu</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🔐</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Internet Banking</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Transaksi online</strong> melalui website bank</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Rumah Sakit Digital 🏥",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🏥</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi Kesehatan</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">📋</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Pendaftaran Online</strong></h4>
+                                <p class="text-green-700 text-sm">Daftar berobat melalui <strong>aplikasi</strong> atau <strong>website</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🩺</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Alat Medis Digital</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Tensimeter digital</strong>, <strong>termometer infrared</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">💊</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Resep Digital</strong></h4>
+                                <p class="text-green-700 text-sm">Resep dokter langsung ke apotek secara <strong>elektronik</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">📱</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Aplikasi Kesehatan</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Halodoc</strong>, <strong>Alodokter</strong> untuk <strong>konsultasi online</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Hiburan Digital 🎮",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🎮</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi Hiburan</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">📺</div>
+                                <p class="font-semibold text-green-700"><strong>Streaming</strong></p>
+                                <p class="text-sm text-green-600"><strong>Netflix</strong>, <strong>Disney+</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">🎵</div>
+                                <p class="font-semibold text-green-700"><strong>Musik Digital</strong></p>
+                                <p class="text-sm text-green-600"><strong>Spotify</strong>, <strong>Apple Music</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">📱</div>
+                                <p class="font-semibold text-green-700"><strong>Game Mobile</strong></p>
+                                <p class="text-sm text-green-600"><strong>Mobile Legends</strong>, <strong>PUBG</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">📸</div>
+                                <p class="font-semibold text-green-700"><strong>Media Sosial</strong></p>
+                                <p class="text-sm text-green-600"><strong>Instagram</strong>, <strong>TikTok</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">🎬</div>
+                                <p class="font-semibold text-green-700"><strong>YouTube</strong></p>
+                                <p class="text-sm text-green-600">Video, tutorial</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-4xl mb-2">🎪</div>
+                                <p class="font-semibold text-green-700"><strong>VR Gaming</strong></p>
+                                <p class="text-sm text-green-600"><strong>Virtual Reality</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Restoran Modern 🍽️",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🍽️</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi di Restoran</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">📱</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>QR Code Menu</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Scan QR</strong> untuk lihat <strong>menu digital</strong> tanpa menyentuh</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🛵</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Food Delivery</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>GoFood</strong>, <strong>GrabFood</strong> untuk pesan makanan online</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">💳</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Cashless Payment</strong></h4>
+                                <p class="text-green-700 text-sm">Bayar dengan kartu atau <strong>e-wallet</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🤖</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Robot Pelayan</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Robot</strong> yang mengantarkan makanan ke meja</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Kantor Modern 🏢",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🏢</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi di Kantor</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🏷️</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Access Card</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Kartu</strong> untuk masuk gedung dan ruangan</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">💻</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Video Conference</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Zoom</strong>, <strong>Google Meet</strong> untuk <strong>rapat online</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">☁️</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Cloud Storage</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Google Drive</strong>, <strong>Dropbox</strong> untuk simpan file</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-6">
+                                <div class="text-5xl mb-3">🖨️</div>
+                                <h4 class="font-bold text-green-800 mb-2"><strong>Printer Network</strong></h4>
+                                <p class="text-green-700 text-sm"><strong>Print</strong> dari komputer mana saja di kantor</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Latihan Cepat 1 🏃‍♂️",
+                content: `
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Di mana kamu bisa menemukan teknologi ini?</h3>
+                        <div class="bg-white rounded-xl p-6 border-2 border-green-300 mb-6">
+                            <div class="text-6xl mb-4">🏧</div>
+                            <h4 class="text-lg font-bold text-green-800">ATM (Anjungan Tunai Mandiri)</h4>
+                        </div>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="quickQuiz1">
+                            <div class="activity-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer(this, false)">
+                                <div class="text-4xl mb-2">🏫</div>
+                                <p class="font-semibold text-green-700">Sekolah</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer(this, true)">
+                                <div class="text-4xl mb-2">🏦</div>
+                                <p class="font-semibold text-green-700">Bank</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer(this, false)">
+                                <div class="text-4xl mb-2">🏥</div>
+                                <p class="font-semibold text-green-700">Rumah Sakit</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer(this, true)">
+                                <div class="text-4xl mb-2">🏪</div>
+                                <p class="font-semibold text-green-700">Minimarket</p>
+                            </div>
+                        </div>
+                        <div id="quickResult1" class="mt-6 text-lg font-semibold"></div>
+                    </div>
+                `
+            },
+            {
+                title: "Latihan Cepat 2 🏃‍♀️",
+                content: `
+                    <div class="text-center">
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi mana yang digunakan untuk berbelanja online?</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="quickQuiz2">
+                            <div class="activity-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer2(this, false)">
+                                <div class="text-4xl mb-2">📽️</div>
+                                <p class="font-semibold text-green-700">Proyektor</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer2(this, true)">
+                                <div class="text-4xl mb-2">📱</div>
+                                <p class="font-semibold text-green-700">Smartphone</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer2(this, false)">
+                                <div class="text-4xl mb-2">🏧</div>
+                                <p class="font-semibold text-green-700">ATM</p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 cursor-pointer" onclick="selectQuickAnswer2(this, false)">
+                                <div class="text-4xl mb-2">🖨️</div>
+                                <p class="font-semibold text-green-700">Printer</p>
+                            </div>
+                        </div>
+                        <div id="quickResult2" class="mt-6 text-lg font-semibold"></div>
+                    </div>
+                `
+            },
+            {
+                title: "Masa Depan Teknologi 🚀",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">🚀</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Teknologi Masa Depan</h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-3xl mb-2">🤖</div>
+                                <p class="font-semibold text-green-700"><strong>AI Assistant</strong></p>
+                                <p class="text-sm text-green-600"><strong>Robot pintar</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-3xl mb-2">🚗</div>
+                                <p class="font-semibold text-green-700"><strong>Self-Driving Car</strong></p>
+                                <p class="text-sm text-green-600"><strong>Mobil otomatis</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-3xl mb-2">🥽</div>
+                                <p class="font-semibold text-green-700"><strong>AR/VR</strong></p>
+                                <p class="text-sm text-green-600"><strong>Realitas virtual</strong></p>
+                            </div>
+                            <div class="activity-card rounded-xl p-4 zoom-hover">
+                                <div class="text-3xl mb-2">🏠</div>
+                                <p class="font-semibold text-green-700"><strong>Smart Home</strong></p>
+                                <p class="text-sm text-green-600"><strong>Rumah pintar</strong></p>
+                            </div>
+                        </div>
+                        <div class="mt-6 bg-green-50 rounded-xl p-6">
+                            <p class="text-green-700 text-lg">
+                                Teknologi terus berkembang untuk membuat hidup lebih mudah! 🌟
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Rangkuman Pembelajaran 📋",
+                content: `
+                    <div class="text-center">
+                        <div class="text-6xl mb-6">📋</div>
+                        <h3 class="text-xl font-bold text-green-800 mb-6">Yang Sudah Kita Pelajari</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white rounded-xl p-6 border-2 border-green-300">
+                                <h4 class="font-bold text-green-800 mb-3">🏠 Di Rumah</h4>
+                                <ul class="text-left space-y-2 text-green-700">
+                                    <li>• <strong>Smartphone</strong> untuk <strong>komunikasi</strong></li>
+                                    <li>• <strong>Smart TV</strong> untuk hiburan</li>
+                                    <li>• <strong>AC digital</strong> untuk kenyamanan</li>
+                                    <li>• <strong>Game console</strong> untuk bermain</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 border-2 border-green-300">
+                                <h4 class="font-bold text-green-800 mb-3">🏫 Di Sekolah</h4>
+                                <ul class="text-left space-y-2 text-green-700">
+                                    <li>• <strong>Absensi digital</strong></li>
+                                    <li>• <strong>Proyektor</strong> untuk belajar</li>
+                                    <li>• <strong>Lab komputer</strong></li>
+                                    <li>• <strong>Perpustakaan digital</strong></li>
+                                </ul>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 border-2 border-green-300">
+                                <h4 class="font-bold text-green-800 mb-3">🏪 Di Tempat Umum</h4>
+                                <ul class="text-left space-y-2 text-green-700">
+                                    <li>• <strong>Kasir digital</strong> di toko</li>
+                                    <li>• <strong>ATM</strong> untuk perbankan</li>
+                                    <li>• <strong>Transportasi online</strong></li>
+                                    <li>• <strong>Pembayaran digital</strong></li>
+                                </ul>
+                            </div>
+                            <div class="bg-white rounded-xl p-6 border-2 border-green-300">
+                                <h4 class="font-bold text-green-800 mb-3">🎮 Hiburan</h4>
+                                <ul class="text-left space-y-2 text-green-700">
+                                    <li>• <strong>Streaming video</strong></li>
+                                    <li>• <strong>Musik digital</strong></li>
+                                    <li>• <strong>Game mobile</strong></li>
+                                    <li>• <strong>Media sosial</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mt-6 bg-green-50 rounded-xl p-6">
+                            <p class="text-green-700 text-lg font-semibold">
+                                Sekarang kamu sudah siap untuk aktivitas interaktif! 🎉
+                            </p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+        
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "Perangkat mana yang paling sering kamu gunakan di rumah untuk komunikasi?",
+                options: [
+                    "Televisi",
+                    "Smartphone",
+                    "AC",
+                    "Kulkas"
+                ],
+                correct: 1
+            },
+            {
+                question: "Apa fungsi utama absensi digital di sekolah?",
+                options: [
+                    "Bermain game",
+                    "Menonton video",
+                    "Mencatat kehadiran siswa",
+                    "Mendengarkan musik"
+                ],
+                correct: 2
+            },
+            {
+                question: "Teknologi apa yang digunakan kasir minimarket untuk menghitung harga barang?",
+                options: [
+                    "Scan barcode",
+                    "Menghitung manual",
+                    "Menebak harga",
+                    "Bertanya ke pembeli"
+                ],
+                correct: 0
+            },
+            {
+                question: "Aplikasi mana yang digunakan untuk transportasi online?",
+                options: [
+                    "Instagram",
+                    "TikTok",
+                    "Gojek",
+                    "Netflix"
+                ],
+                correct: 2
+            },
+            {
+                question: "Apa kegunaan ATM?",
+                options: [
+                    "Bermain game",
+                    "Mengambil uang dan transaksi perbankan",
+                    "Menonton film",
+                    "Berbelanja makanan"
+                ],
+                correct: 1
+            },
+            {
+                question: "Teknologi apa yang membantu kita menemukan jalan saat bepergian?",
+                options: [
+                    "Radio",
+                    "GPS/Google Maps",
+                    "Televisi",
+                    "Kamera"
+                ],
+                correct: 1
+            },
+            {
+                question: "Apa yang dimaksud dengan QR Code menu di restoran?",
+                options: [
+                    "Menu yang ditulis tangan",
+                    "Menu digital yang diakses dengan scan kode",
+                    "Menu yang dibacakan pelayan",
+                    "Menu yang dihafal"
+                ],
+                correct: 1
+            },
+            {
+                question: "Platform mana yang digunakan untuk streaming video?",
+                options: [
+                    "ATM",
+                    "Netflix",
+                    "Kasir digital",
+                    "Absensi digital"
+                ],
+                correct: 1
+            },
+            {
+                question: "Apa keuntungan pembayaran digital dibanding uang tunai?",
+                options: [
+                    "Lebih lambat",
+                    "Lebih praktis dan aman",
+                    "Lebih mahal",
+                    "Lebih sulit"
+                ],
+                correct: 1
+            },
+            {
+                question: "Teknologi mana yang memungkinkan kita belajar dari rumah?",
+                options: [
+                    "Video conference (Zoom, Google Meet)",
+                    "Mesin cuci",
+                    "Kompor gas",
+                    "Sepeda motor"
+                ],
+                correct: 0
+            }
+        ];
+        
+        // Initialize
+        function startLearning() {
+            playSound('click');
+            studentName = document.getElementById('studentName').value.trim();
+            if (!studentName) {
+                alert('Silakan masukkan nama kamu terlebih dahulu! 😊');
+                return;
+            }
+            
+            // Update welcome message in S1
+            document.querySelector('#s1 .bg-gradient-to-r p').innerHTML = 
+                `Halo <strong>${studentName}</strong>! 👋<br><br>
+                Coba lihat sekeliling kamu! 👀<br><br>
+                Berapa banyak perangkat komputer yang kamu gunakan hari ini? 🤔<br><br>
+                Dari bangun tidur sampai tidur lagi, komputer ada di mana-mana! 🌟<br><br>
+                Ayo kita jelajahi bersama! 🗺️`;
+            
+            nextSection();
+        }
+        
+        function nextSection() {
+            playSound('click');
+            if (currentSection < 7) {
+                document.getElementById(`s${currentSection}`).classList.add('hidden');
+                currentSection++;
+                document.getElementById(`s${currentSection}`).classList.remove('hidden');
+                updateProgress();
+                
+                // Initialize section-specific content
+                if (currentSection === 2) {
+                    initializeSlides();
+                } else if (currentSection === 6) {
+                    initializeQuiz();
+                }
+            }
+        }
+        
+        function previousSection() {
+            playSound('click');
+            if (currentSection > 0) {
+                document.getElementById(`s${currentSection}`).classList.add('hidden');
+                currentSection--;
+                document.getElementById(`s${currentSection}`).classList.remove('hidden');
+                updateProgress();
+            }
+        }
+        
+        function updateProgress() {
+            const progress = (currentSection / 7) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+        
+        // Slides functionality
+        function initializeSlides() {
+            currentSlide = 0;
+            updateSlideContent();
+            createSlideIndicators();
+        }
+        
+        function updateSlideContent() {
+            const slide = slides[currentSlide];
+            document.getElementById('slideContent').innerHTML = `
+                <div class="slide-enter">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6 text-center">${slide.title}</h3>
+                    ${slide.content}
+                </div>
+            `;
+            
+            document.getElementById('slideNumber').textContent = currentSlide + 1;
+            
+            // Update button states
+            document.getElementById('prevSlideBtn').disabled = currentSlide === 0;
+            if (currentSlide === slides.length - 1) {
+                document.getElementById('nextSlideBtn').textContent = 'Lanjut ke Aktivitas →';
+                document.getElementById('nextSlideBtn').onclick = nextSection;
+            } else {
+                document.getElementById('nextSlideBtn').textContent = 'Slide Selanjutnya →';
+                document.getElementById('nextSlideBtn').onclick = nextSlide;
+            }
+            
+            updateSlideIndicators();
+        }
+        
+        function createSlideIndicators() {
+            const indicators = document.getElementById('slideIndicators');
+            indicators.innerHTML = '';
+            
+            for (let i = 0; i < slides.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = `w-3 h-3 rounded-full cursor-pointer transition-colors ${i === currentSlide ? 'bg-green-500' : 'bg-green-200'}`;
+                dot.onclick = () => goToSlide(i);
+                indicators.appendChild(dot);
+            }
+        }
+        
+        function updateSlideIndicators() {
+            const dots = document.querySelectorAll('#slideIndicators div');
+            dots.forEach((dot, index) => {
+                dot.className = `w-3 h-3 rounded-full cursor-pointer transition-colors ${index === currentSlide ? 'bg-green-500' : 'bg-green-200'}`;
+            });
+        }
+        
+        function nextSlide() {
+            playSound('click');
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlideContent();
+            }
+        }
+        
+        function previousSlide() {
+            playSound('click');
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlideContent();
+            }
+        }
+        
+        function goToSlide(index) {
+            playSound('click');
+            currentSlide = index;
+            updateSlideContent();
+        }
+        
+        // Audio Context for sound effects
+        let audioContext;
+        
+        function initAudio() {
+            if (!audioContext) {
+                try {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                } catch (e) {
+                    console.log('Audio not supported');
+                }
+            }
+        }
+        
+        function playSound(type) {
+            initAudio();
+            if (!audioContext) return;
+            
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            if (type === 'correct') {
+                // Success sound - ascending notes
+                oscillator.frequency.setValueAtTime(523.25, audioContext.currentTime); // C5
+                oscillator.frequency.setValueAtTime(659.25, audioContext.currentTime + 0.1); // E5
+                oscillator.frequency.setValueAtTime(783.99, audioContext.currentTime + 0.2); // G5
+                gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.4);
+            } else if (type === 'wrong') {
+                // Error sound - descending buzz
+                oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(100, audioContext.currentTime + 0.3);
+                oscillator.type = 'sawtooth';
+                gainNode.gain.setValueAtTime(0.2, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.3);
+            } else if (type === 'click') {
+                // Button click sound
+                oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+                oscillator.type = 'square';
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.1);
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + 0.1);
+            } else if (type === 'success') {
+                // Celebration sound - happy melody
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, i) => {
+                    const osc = audioContext.createOscillator();
+                    const gain = audioContext.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioContext.destination);
+                    
+                    osc.frequency.setValueAtTime(freq, audioContext.currentTime + i * 0.15);
+                    gain.gain.setValueAtTime(0.2, audioContext.currentTime + i * 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + i * 0.15 + 0.3);
+                    osc.start(audioContext.currentTime + i * 0.15);
+                    osc.stop(audioContext.currentTime + i * 0.15 + 0.3);
+                });
+            }
+        }
+        
+        // Visual feedback functions with sound
+        function playVisualFeedback(type, element) {
+            // Play sound effect
+            playSound(type);
+            
+            if (type === 'correct') {
+                element.classList.add('celebration', 'glow');
+                setTimeout(() => {
+                    element.classList.remove('celebration', 'glow');
+                }, 600);
+            } else if (type === 'wrong') {
+                element.classList.add('shake');
+                setTimeout(() => {
+                    element.classList.remove('shake');
+                }, 500);
+            } else if (type === 'success') {
+                element.classList.add('confetti', 'sparkle');
+                setTimeout(() => {
+                    element.classList.remove('confetti', 'sparkle');
+                }, 2000);
+            }
+        }
+        
+        function showVisualCelebration(container) {
+            const celebration = document.createElement('div');
+            celebration.innerHTML = '🎉🌟✨🎊💫⭐';
+            celebration.style.cssText = `
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-size: 3rem;
+                animation: celebrate 1s ease-out;
+                pointer-events: none;
+                z-index: 1000;
+            `;
+            
+            container.style.position = 'relative';
+            container.appendChild(celebration);
+            
+            setTimeout(() => {
+                if (celebration.parentNode) {
+                    celebration.parentNode.removeChild(celebration);
+                }
+            }, 1000);
+        }
+
+        // Quick quiz functions
+        function selectQuickAnswer(element, isCorrect) {
+            const allCards = element.parentElement.querySelectorAll('.activity-card');
+            allCards.forEach(card => {
+                card.classList.remove('correct-answer', 'wrong-answer');
+            });
+            
+            if (isCorrect) {
+                element.classList.add('correct-answer');
+                playVisualFeedback('correct', element);
+                document.getElementById('quickResult1').innerHTML = '✅ Benar! ATM bisa ditemukan di bank dan minimarket!';
+                document.getElementById('quickResult1').className = 'mt-6 text-lg font-semibold text-green-600';
+            } else {
+                element.classList.add('wrong-answer');
+                playVisualFeedback('wrong', element);
+                document.getElementById('quickResult1').innerHTML = '❌ Coba lagi! Pikirkan di mana kamu biasa melihat mesin ATM.';
+                document.getElementById('quickResult1').className = 'mt-6 text-lg font-semibold text-red-600';
+            }
+        }
+        
+        function selectQuickAnswer2(element, isCorrect) {
+            const allCards = element.parentElement.querySelectorAll('.activity-card');
+            allCards.forEach(card => {
+                card.classList.remove('correct-answer', 'wrong-answer');
+            });
+            
+            if (isCorrect) {
+                element.classList.add('correct-answer');
+                playVisualFeedback('correct', element);
+                document.getElementById('quickResult2').innerHTML = '✅ Benar! Smartphone digunakan untuk berbelanja online melalui aplikasi!';
+                document.getElementById('quickResult2').className = 'mt-6 text-lg font-semibold text-green-600';
+            } else {
+                element.classList.add('wrong-answer');
+                playVisualFeedback('wrong', element);
+                document.getElementById('quickResult2').innerHTML = '❌ Coba lagi! Perangkat mana yang bisa mengakses internet untuk belanja online?';
+                document.getElementById('quickResult2').className = 'mt-6 text-lg font-semibold text-red-600';
+            }
+        }
+        
+        // Activity 1 functions
+        function setActivity1Level(level) {
+            playSound('click');
+            const content = document.getElementById('activity1Content');
+            let devices, locations;
+            
+            if (level === 'easy') {
+                devices = [
+                    {name: 'ATM', emoji: '🏧', location: 'bank'},
+                    {name: 'Proyektor', emoji: '📽️', location: 'sekolah'},
+                    {name: 'Kasir Digital', emoji: '💳', location: 'toko'},
+                    {name: 'Smart TV', emoji: '📺', location: 'rumah'}
+                ];
+                locations = [
+                    {name: 'Bank', emoji: '🏦', id: 'bank'},
+                    {name: 'Sekolah', emoji: '🏫', id: 'sekolah'},
+                    {name: 'Toko', emoji: '🏪', id: 'toko'},
+                    {name: 'Rumah', emoji: '🏠', id: 'rumah'}
+                ];
+            } else if (level === 'medium') {
+                devices = [
+                    {name: 'Absensi Digital', emoji: '✋', location: 'sekolah'},
+                    {name: 'QR Menu', emoji: '📱', location: 'restoran'},
+                    {name: 'GPS', emoji: '🗺️', location: 'mobil'},
+                    {name: 'Self Checkout', emoji: '🛒', location: 'toko'},
+                    {name: 'Smart Speaker', emoji: '🔊', location: 'rumah'},
+                    {name: 'Access Card', emoji: '🏷️', location: 'kantor'}
+                ];
+                locations = [
+                    {name: 'Sekolah', emoji: '🏫', id: 'sekolah'},
+                    {name: 'Restoran', emoji: '🍽️', id: 'restoran'},
+                    {name: 'Mobil', emoji: '🚗', id: 'mobil'},
+                    {name: 'Toko', emoji: '🏪', id: 'toko'},
+                    {name: 'Rumah', emoji: '🏠', id: 'rumah'},
+                    {name: 'Kantor', emoji: '🏢', id: 'kantor'}
+                ];
+            } else {
+                devices = [
+                    {name: 'Tensimeter Digital', emoji: '🩺', location: 'rumahsakit'},
+                    {name: 'Robot Pelayan', emoji: '🤖', location: 'restoran'},
+                    {name: 'Video Conference', emoji: '💻', location: 'kantor'},
+                    {name: 'E-Ticket', emoji: '🎫', location: 'stasiun'},
+                    {name: 'Cloud Storage', emoji: '☁️', location: 'kantor'},
+                    {name: 'VR Gaming', emoji: '🥽', location: 'rumah'},
+                    {name: 'Mobile Banking', emoji: '📱', location: 'bank'},
+                    {name: 'Lab Komputer', emoji: '💻', location: 'sekolah'}
+                ];
+                locations = [
+                    {name: 'Rumah Sakit', emoji: '🏥', id: 'rumahsakit'},
+                    {name: 'Restoran', emoji: '🍽️', id: 'restoran'},
+                    {name: 'Kantor', emoji: '🏢', id: 'kantor'},
+                    {name: 'Stasiun', emoji: '🚉', id: 'stasiun'},
+                    {name: 'Bank', emoji: '🏦', id: 'bank'},
+                    {name: 'Rumah', emoji: '🏠', id: 'rumah'},
+                    {name: 'Sekolah', emoji: '🏫', id: 'sekolah'}
+                ];
+            }
+            
+            content.innerHTML = `
+                <div class="text-center mb-6">
+                    <h3 class="text-lg font-bold text-green-800 mb-4">Level ${level.toUpperCase()}: Cocokkan perangkat dengan lokasinya!</h3>
+                    <p class="text-sm text-green-600 mb-2">💻 Desktop: Seret dan lepas | 📱 Mobile: Klik untuk memindah</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-${Math.min(4, locations.length)} gap-4 mb-6">
+                    ${locations.map(location => `
+                        <div class="bg-green-50 rounded-xl p-4 border-2 border-green-300 min-h-32" id="${location.id}Zone">
+                            <h4 class="text-lg font-bold text-green-800 text-center mb-3">${location.emoji} ${location.name}</h4>
+                            <div class="grid grid-cols-1 gap-2" id="${location.id}Items"></div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <div class="bg-white rounded-xl p-6 border-2 border-gray-300">
+                    <h4 class="text-lg font-bold text-gray-800 text-center mb-4">🎯 Perangkat untuk Disortir</h4>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="devicePool">
+                        ${devices.map(device => `
+                            <div class="device-item bg-white border-2 border-green-300 rounded-lg p-3 text-center cursor-move" 
+                                 draggable="true" data-location="${device.location}">
+                                <div class="text-3xl mb-2">${device.emoji}</div>
+                                <p class="font-semibold text-green-700 text-sm">${device.name}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button onclick="checkActivity1()" class="btn-primary text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                        ✅ Periksa Jawaban
+                    </button>
+                    <button onclick="resetActivity1('${level}')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover ml-4">
+                        🔄 Reset
+                    </button>
+                </div>
+                
+                <div id="activity1Result" class="mt-4 text-center"></div>
+            `;
+            
+            initializeDragAndDrop();
+        }
+        
+        function initializeDragAndDrop() {
+            let draggedElement = null;
+            
+            // Get all zones
+            const devicePool = document.getElementById('devicePool');
+            const allZones = document.querySelectorAll('[id$="Zone"]');
+            
+            if (!devicePool) {
+                console.error('Device pool not found');
+                return;
+            }
+            
+            // Setup drop zones
+            function setupDropZone(container) {
+                if (!container) return;
+                
+                const targetZone = container.querySelector('[id$="Items"]');
+                if (!targetZone) return;
+                
+                container.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    container.style.backgroundColor = '#dcfce7';
+                    container.style.borderColor = '#10b981';
+                });
+                
+                container.addEventListener('dragleave', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    container.style.backgroundColor = '';
+                    container.style.borderColor = '';
+                });
+                
+                container.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    container.style.backgroundColor = '';
+                    container.style.borderColor = '';
+                    
+                    if (draggedElement && targetZone) {
+                        targetZone.appendChild(draggedElement);
+                        
+                        // Visual feedback
+                        draggedElement.style.transform = 'scale(1.1)';
+                        draggedElement.style.transition = 'transform 0.2s ease';
+                        setTimeout(() => {
+                            if (draggedElement) {
+                                draggedElement.style.transform = 'scale(1)';
+                            }
+                        }, 200);
+                        
+                        draggedElement = null;
+                    }
+                });
+            }
+            
+            // Setup all drop zones
+            allZones.forEach(zone => setupDropZone(zone));
+            setupDropZone(devicePool.parentElement);
+            
+            // Make items draggable
+            function makeDraggable(item, index) {
+                if (!item) return;
+                
+                item.id = `device-${Date.now()}-${index}`;
+                item.draggable = true;
+                item.style.cursor = 'grab';
+                item.style.userSelect = 'none';
+                
+                item.addEventListener('dragstart', (e) => {
+                    draggedElement = item;
+                    e.dataTransfer.effectAllowed = 'move';
+                    item.style.opacity = '0.5';
+                    item.style.cursor = 'grabbing';
+                });
+                
+                item.addEventListener('dragend', (e) => {
+                    item.style.opacity = '1';
+                    item.style.cursor = 'grab';
+                    draggedElement = null;
+                });
+                
+                // Simple click-to-move for mobile
+                item.addEventListener('click', (e) => {
+                    if (window.innerWidth <= 768) { // Mobile detection
+                        e.preventDefault();
+                        
+                        // Cycle through zones
+                        const currentParent = item.parentElement;
+                        const allItemContainers = [devicePool, ...Array.from(document.querySelectorAll('[id$="Items"]'))];
+                        const currentIndex = allItemContainers.indexOf(currentParent);
+                        const nextIndex = (currentIndex + 1) % allItemContainers.length;
+                        const targetZone = allItemContainers[nextIndex];
+                        
+                        if (targetZone) {
+                            targetZone.appendChild(item);
+                            
+                            // Visual feedback
+                            item.style.transform = 'scale(1.1)';
+                            item.style.transition = 'transform 0.2s ease';
+                            setTimeout(() => {
+                                item.style.transform = 'scale(1)';
+                            }, 200);
+                        }
+                    }
+                });
+            }
+            
+            // Apply to all device items
+            const items = document.querySelectorAll('.device-item');
+            items.forEach((item, index) => {
+                makeDraggable(item, index);
+            });
+        }
+        
+        function checkActivity1() {
+            playSound('click');
+            const allZones = document.querySelectorAll('[id$="Items"]');
+            let correct = 0;
+            let total = 0;
+            
+            allZones.forEach(zone => {
+                const zoneId = zone.id.replace('Items', '');
+                const items = zone.querySelectorAll('.device-item');
+                
+                items.forEach(item => {
+                    total++;
+                    if (item.dataset.location === zoneId) {
+                        correct++;
+                        playVisualFeedback('correct', item);
+                    } else {
+                        playVisualFeedback('wrong', item);
+                    }
+                });
+            });
+            
+            const result = document.getElementById('activity1Result');
+            const currentLevel = getCurrentActivity1Level();
+            
+            if (correct === total && total > 0) {
+                result.innerHTML = '🎉 Sempurna! Semua perangkat sudah berada di lokasi yang tepat!';
+                result.className = 'mt-4 text-center text-lg font-semibold text-green-600';
+                
+                // Visual celebration
+                showVisualCelebration(document.getElementById('activity1Content'));
+                
+                // Mark current level as completed
+                activity1Levels[currentLevel] = true;
+                updateActivity1LevelButtons();
+                
+                // Check if all levels are completed
+                if (activity1Levels.easy && activity1Levels.medium && activity1Levels.hard) {
+                    activity1Completed = true;
+                    document.getElementById('activity1NextBtn').disabled = false;
+                    document.getElementById('activity1NextBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+                    
+                    // Show completion message
+                    setTimeout(() => {
+                        result.innerHTML = '🌟 Luar biasa! Kamu telah menyelesaikan semua level! Sekarang bisa lanjut ke aktivitas berikutnya.';
+                        result.className = 'mt-4 text-center text-lg font-semibold text-green-600';
+                        playVisualFeedback('success', result);
+                    }, 2000);
+                }
+            } else {
+                result.innerHTML = `📊 Benar: ${correct}/${total}. Coba lagi!`;
+                result.className = 'mt-4 text-center text-lg font-semibold text-amber-600';
+            }
+        }
+        
+        function resetActivity1(level) {
+            playSound('click');
+            document.getElementById('activity1Result').innerHTML = '';
+            setActivity1Level(level);
+        }
+        
+        function getCurrentActivity1Level() {
+            const content = document.getElementById('activity1Content');
+            if (content.innerHTML.includes('Level EASY')) return 'easy';
+            if (content.innerHTML.includes('Level MEDIUM')) return 'medium';
+            if (content.innerHTML.includes('Level HARD')) return 'hard';
+            return null;
+        }
+        
+        function updateActivity1LevelButtons() {
+            const buttons = document.querySelectorAll('#s3 .level-btn');
+            buttons.forEach((btn, index) => {
+                const levels = ['easy', 'medium', 'hard'];
+                const level = levels[index];
+                
+                if (activity1Levels[level]) {
+                    btn.innerHTML = btn.innerHTML.replace('😊', '✅').replace('🤔', '✅').replace('🔥', '✅');
+                    btn.classList.add('opacity-75');
+                }
+            });
+        }
+        
+        // Activity 2 functions
+        function setActivity2Scenario(scenario) {
+            playSound('click');
+            const content = document.getElementById('activity2Content');
+            let steps, currentStep = 0;
+            
+            if (scenario === 'school') {
+                steps = [
+                    {
+                        title: "Pagi Hari - Berangkat Sekolah",
+                        description: "Kamu bangun pagi dan bersiap ke sekolah. Apa yang kamu lakukan?",
+                        options: [
+                            {text: "Cek smartphone untuk alarm dan cuaca", correct: true, feedback: "Benar! Smartphone membantu kita bangun tepat waktu dan tahu cuaca hari ini."},
+                            {text: "Langsung mandi tanpa cek apa-apa", correct: false, feedback: "Hmm, lebih baik cek cuaca dulu agar tahu pakaian yang tepat."}
+                        ]
+                    },
+                    {
+                        title: "Sampai di Sekolah",
+                        description: "Kamu tiba di sekolah. Hal pertama yang harus dilakukan?",
+                        options: [
+                            {text: "Langsung masuk kelas", correct: false, feedback: "Jangan lupa absen dulu!"},
+                            {text: "Absen dengan kartu digital atau sidik jari", correct: true, feedback: "Tepat! Absensi digital mencatat kehadiran kamu secara otomatis."}
+                        ]
+                    },
+                    {
+                        title: "Saat Pelajaran",
+                        description: "Guru menggunakan teknologi untuk mengajar. Apa yang digunakan?",
+                        options: [
+                            {text: "Proyektor untuk menampilkan materi", correct: true, feedback: "Benar! Proyektor membuat materi lebih jelas dan menarik."},
+                            {text: "Hanya papan tulis biasa", correct: false, feedback: "Sekarang guru sering menggunakan teknologi digital untuk mengajar."}
+                        ]
+                    }
+                ];
+            } else if (scenario === 'shopping') {
+                steps = [
+                    {
+                        title: "Berbelanja di Minimarket",
+                        description: "Kamu ingin membeli snack di minimarket. Bagaimana cara membayar yang paling modern?",
+                        options: [
+                            {text: "Bayar dengan uang tunai", correct: false, feedback: "Uang tunai masih bisa, tapi ada cara yang lebih praktis!"},
+                            {text: "Scan QRIS dengan smartphone", correct: true, feedback: "Benar! Pembayaran digital lebih praktis dan aman."}
+                        ]
+                    },
+                    {
+                        title: "Kasir Menghitung Belanja",
+                        description: "Kasir menghitung total belanjaan kamu. Teknologi apa yang digunakan?",
+                        options: [
+                            {text: "Scan barcode dengan scanner", correct: true, feedback: "Tepat! Scanner barcode otomatis menghitung harga dan stok."},
+                            {text: "Menghitung manual satu per satu", correct: false, feedback: "Sekarang kasir menggunakan teknologi untuk lebih cepat dan akurat."}
+                        ]
+                    },
+                    {
+                        title: "Mendapat Struk Belanja",
+                        description: "Setelah bayar, kamu mendapat struk. Bagaimana struk ini dibuat?",
+                        options: [
+                            {text: "Ditulis tangan oleh kasir", correct: false, feedback: "Struk sekarang dibuat otomatis oleh komputer."},
+                            {text: "Dicetak otomatis oleh printer kasir", correct: true, feedback: "Benar! Printer kasir langsung mencetak struk dengan detail pembelian."}
+                        ]
+                    }
+                ];
+            } else if (scenario === 'travel') {
+                steps = [
+                    {
+                        title: "Merencanakan Perjalanan",
+                        description: "Kamu ingin pergi ke mall. Bagaimana cara tahu rute terbaik?",
+                        options: [
+                            {text: "Bertanya ke orang di jalan", correct: false, feedback: "Bisa saja, tapi ada cara yang lebih akurat!"},
+                            {text: "Menggunakan Google Maps di smartphone", correct: true, feedback: "Benar! GPS menunjukkan rute tercepat dan kondisi lalu lintas real-time."}
+                        ]
+                    },
+                    {
+                        title: "Memesan Transportasi",
+                        description: "Kamu memutuskan naik ojek online. Bagaimana cara memesannya?",
+                        options: [
+                            {text: "Buka aplikasi Gojek/Grab di smartphone", correct: true, feedback: "Tepat! Aplikasi ojek online memudahkan kita pesan transportasi."},
+                            {text: "Menunggu ojek lewat di jalan", correct: false, feedback: "Ojek online lebih praktis dan aman karena terintegrasi dengan GPS."}
+                        ]
+                    },
+                    {
+                        title: "Pembayaran Perjalanan",
+                        description: "Setelah sampai tujuan, bagaimana cara membayar ojek online?",
+                        options: [
+                            {text: "Bayar tunai ke driver", correct: false, feedback: "Bisa, tapi ada cara yang lebih praktis!"},
+                            {text: "Otomatis terpotong dari saldo digital", correct: true, feedback: "Benar! Pembayaran digital otomatis lebih praktis dan aman."}
+                        ]
+                    }
+                ];
+            }
+            
+            content.innerHTML = `
+                <div class="text-center mb-6">
+                    <h3 class="text-lg font-bold text-green-800 mb-4">Skenario: ${scenario === 'school' ? 'Hari Sekolah 🏫' : scenario === 'shopping' ? 'Berbelanja 🛒' : 'Bepergian 🚗'}</h3>
+                    <p class="text-green-600">Langkah <span id="stepNumber">1</span> dari ${steps.length}</p>
+                </div>
+                
+                <div id="scenarioContent" class="min-h-64">
+                    <!-- Scenario content will be populated -->
+                </div>
+                
+                <div class="text-center mt-6">
+                    <button onclick="resetActivity2('${scenario}')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-xl font-bold zoom-hover">
+                        🔄 Ulangi Skenario
+                    </button>
+                </div>
+                
+                <div id="activity2Result" class="mt-4 text-center"></div>
+            `;
+            
+            window.currentScenario = {
+                steps: steps,
+                currentStep: 0,
+                scenario: scenario
+            };
+            
+            updateScenarioContent();
+        }
+        
+        function updateScenarioContent() {
+            if (!window.currentScenario) return;
+            
+            const { steps, currentStep } = window.currentScenario;
+            const step = steps[currentStep];
+            
+            document.getElementById('stepNumber').textContent = currentStep + 1;
+            
+            document.getElementById('scenarioContent').innerHTML = `
+                <div class="bg-white rounded-xl p-6 border-2 border-green-300 mb-6">
+                    <h4 class="text-xl font-bold text-green-800 mb-4">${step.title}</h4>
+                    <p class="text-green-700 text-lg mb-6">${step.description}</p>
+                    
+                    <div class="space-y-3">
+                        ${step.options.map((option, index) => `
+                            <button onclick="selectScenarioOption(${index})" 
+                                    class="w-full p-4 text-left rounded-lg border-2 border-green-200 hover:border-green-400 transition-colors bg-green-50 hover:bg-green-100">
+                                <span class="text-green-800 font-medium">${option.text}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div id="stepFeedback" class="text-center"></div>
+            `;
+        }
+        
+        function selectScenarioOption(optionIndex) {
+            if (!window.currentScenario) return;
+            
+            const { steps, currentStep } = window.currentScenario;
+            const step = steps[currentStep];
+            const option = step.options[optionIndex];
+            
+            const feedback = document.getElementById('stepFeedback');
+            const buttons = document.querySelectorAll('#scenarioContent button');
+            const selectedButton = buttons[optionIndex];
+            
+            if (option.correct) {
+                playVisualFeedback('correct', selectedButton);
+                feedback.innerHTML = `
+                    <div class="bg-green-100 border-2 border-green-400 rounded-xl p-4 mb-4">
+                        <p class="text-green-800 font-semibold">✅ ${option.feedback}</p>
+                    </div>
+                `;
+                
+                // Move to next step after delay
+                setTimeout(() => {
+                    if (window.currentScenario.currentStep < steps.length - 1) {
+                        window.currentScenario.currentStep++;
+                        updateScenarioContent();
+                    } else {
+                        // Scenario completed
+                        completeScenario();
+                    }
+                }, 2000);
+            } else {
+                playVisualFeedback('wrong', selectedButton);
+                feedback.innerHTML = `
+                    <div class="bg-red-100 border-2 border-red-400 rounded-xl p-4 mb-4">
+                        <p class="text-red-800 font-semibold">❌ ${option.feedback}</p>
+                        <button onclick="updateScenarioContent()" class="mt-2 bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg font-bold">
+                            Coba Lagi
+                        </button>
+                    </div>
+                `;
+            }
+        }
+        
+        function completeScenario() {
+            const { scenario } = window.currentScenario;
+            activity2Scenarios[scenario] = true;
+            updateActivity2ScenarioButtons();
+            
+            const scenarioContent = document.getElementById('scenarioContent');
+            scenarioContent.innerHTML = `
+                <div class="bg-green-100 border-2 border-green-400 rounded-xl p-6 text-center">
+                    <div class="text-6xl mb-4">🎉</div>
+                    <h4 class="text-xl font-bold text-green-800 mb-4">Skenario Selesai!</h4>
+                    <p class="text-green-700">Kamu berhasil menyelesaikan skenario ${scenario === 'school' ? 'Hari Sekolah' : scenario === 'shopping' ? 'Berbelanja' : 'Bepergian'}!</p>
+                </div>
+            `;
+            
+            // Visual celebration
+            showVisualCelebration(scenarioContent);
+            
+            // Check if all scenarios are completed
+            if (activity2Scenarios.school && activity2Scenarios.shopping && activity2Scenarios.travel) {
+                activity2Completed = true;
+                document.getElementById('activity2NextBtn').disabled = false;
+                document.getElementById('activity2NextBtn').classList.remove('opacity-50', 'cursor-not-allowed');
+                
+                setTimeout(() => {
+                    const result = document.getElementById('activity2Result');
+                    result.innerHTML = '🌟 Luar biasa! Kamu telah menyelesaikan semua skenario! Sekarang bisa lanjut ke refleksi.';
+                    result.className = 'mt-4 text-center text-lg font-semibold text-green-600';
+                    playVisualFeedback('success', result);
+                }, 1000);
+            }
+        }
+        
+        function resetActivity2(scenario) {
+            playSound('click');
+            document.getElementById('activity2Result').innerHTML = '';
+            setActivity2Scenario(scenario);
+        }
+        
+        function updateActivity2ScenarioButtons() {
+            const buttons = document.querySelectorAll('#s4 .scenario-btn');
+            const scenarios = ['school', 'shopping', 'travel'];
+            
+            buttons.forEach((btn, index) => {
+                const scenario = scenarios[index];
+                if (activity2Scenarios[scenario]) {
+                    btn.innerHTML = btn.innerHTML.replace('🏫', '✅').replace('🛒', '✅').replace('🚗', '✅');
+                    btn.classList.add('opacity-75');
+                }
+            });
+        }
+        
+        // Quiz functions
+        function initializeQuiz() {
+            currentQuestion = 0;
+            quizScore = 0;
+            quizAnswers = new Array(quizQuestions.length).fill(null);
+            updateQuizContent();
+        }
+        
+        function updateQuizContent() {
+            const question = quizQuestions[currentQuestion];
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            document.getElementById('quizContent').innerHTML = `
+                <div class="slide-enter">
+                    <div class="bg-white rounded-xl p-6 border-2 border-green-300 mb-6">
+                        <h3 class="text-lg font-bold text-green-800 mb-4">${question.question}</h3>
+                        <div class="space-y-3">
+                            ${question.options.map((option, index) => `
+                                <label class="flex items-center p-3 rounded-lg border-2 border-gray-200 cursor-pointer hover:border-green-300 transition-colors">
+                                    <input type="radio" name="answer" value="${index}" class="mr-3 text-green-500" onchange="selectAnswer(${index})">
+                                    <span class="text-green-700">${option}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    ${quizAnswers[currentQuestion] !== null ? `
+                        <div class="text-center">
+                            <div class="inline-block bg-green-50 rounded-xl p-4 border-2 border-green-300">
+                                ${quizAnswers[currentQuestion] === question.correct ? 
+                                    '<span class="text-green-600 font-semibold">✅ Jawaban Benar!</span>' : 
+                                    '<span class="text-red-600 font-semibold">❌ Jawaban Salah!</span>'
+                                }
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            // Pre-select answer if already answered
+            if (quizAnswers[currentQuestion] !== null) {
+                const radio = document.querySelector(`input[value="${quizAnswers[currentQuestion]}"]`);
+                if (radio) radio.checked = true;
+            }
+            
+            // Update navigation buttons
+            document.getElementById('prevQuestionBtn').disabled = currentQuestion === 0;
+            
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            const isAnswered = quizAnswers[currentQuestion] !== null;
+            
+            if (currentQuestion === quizQuestions.length - 1) {
+                nextBtn.textContent = 'Lihat Hasil →';
+                nextBtn.onclick = finishQuiz;
+            } else {
+                nextBtn.textContent = 'Soal Selanjutnya →';
+                nextBtn.onclick = nextQuestion;
+            }
+            
+            // Enable/disable next button based on whether question is answered
+            nextBtn.disabled = !isAnswered;
+            if (isAnswered) {
+                nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            } else {
+                nextBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            }
+        }
+        
+        function selectAnswer(answerIndex) {
+            quizAnswers[currentQuestion] = answerIndex;
+            
+            // Calculate current score
+            quizScore = 0;
+            quizAnswers.forEach((answer, index) => {
+                if (answer === quizQuestions[index].correct) {
+                    quizScore++;
+                }
+            });
+            
+            document.getElementById('currentScore').textContent = quizScore;
+            
+            // Visual feedback for answer selection
+            const labels = document.querySelectorAll('#quizContent label');
+            const selectedLabel = labels[answerIndex];
+            const isCorrect = answerIndex === quizQuestions[currentQuestion].correct;
+            
+            if (isCorrect) {
+                playVisualFeedback('correct', selectedLabel);
+            } else {
+                playVisualFeedback('wrong', selectedLabel);
+            }
+            
+            // Enable next button immediately after selection
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            nextBtn.disabled = false;
+            nextBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            
+            // Show immediate feedback
+            setTimeout(() => {
+                updateQuizContent();
+            }, 500);
+        }
+        
+        function nextQuestion() {
+            playSound('click');
+            if (currentQuestion < quizQuestions.length - 1) {
+                currentQuestion++;
+                updateQuizContent();
+            }
+        }
+        
+        function previousQuestion() {
+            playSound('click');
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                updateQuizContent();
+            }
+        }
+        
+        function finishQuiz() {
+            playSound('click');
+            // Calculate final score
+            quizScore = 0;
+            quizAnswers.forEach((answer, index) => {
+                if (answer !== null && answer === quizQuestions[index].correct) {
+                    quizScore++;
+                }
+            });
+            
+            nextSection(); // Go to wrap-up
+            showFinalResults();
+        }
+        
+        function showFinalResults() {
+            const percentage = (quizScore / quizQuestions.length) * 100;
+            let category, feedback, recommendation;
+            
+            if (percentage >= 80) {
+                category = "Pengayaan";
+                feedback = "🌟 Luar biasa! Kamu sudah memahami peran komputer dalam kehidupan sehari-hari dengan sangat baik!";
+                recommendation = "Kamu bisa mencoba eksplorasi teknologi terbaru seperti AI, IoT, atau smart city sebagai pengayaan.";
+            } else if (percentage >= 60) {
+                category = "Standar";
+                feedback = "👍 Bagus! Kamu sudah memahami sebagian besar teknologi di sekitar kita.";
+                recommendation = "Terus amati teknologi di sekitarmu dan jangan ragu untuk mencoba hal baru.";
+            } else {
+                category = "Remedial";
+                feedback = "💪 Jangan menyerah! Mari kita pelajari lagi teknologi yang ada di sekitar kita.";
+                recommendation = "Disarankan untuk lebih memperhatikan perangkat digital yang kamu gunakan sehari-hari.";
+            }
+            
+            const finalResults = document.getElementById('finalResults');
+            finalResults.innerHTML = `
+                <div class="bg-white rounded-xl p-6 border-2 border-green-300 mb-6">
+                    <h3 class="text-xl font-bold text-green-800 mb-4">📊 Hasil Pembelajaran ${studentName}</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600">${quizScore}</div>
+                            <div class="text-sm text-green-700">Jawaban Benar</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-emerald-600">${percentage.toFixed(0)}%</div>
+                            <div class="text-sm text-emerald-700">Persentase</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-lg font-bold text-teal-600">${category}</div>
+                            <div class="text-sm text-teal-700">Kategori</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-lg p-4 mb-4">
+                        <p class="text-green-700 font-medium">${feedback}</p>
+                    </div>
+                    
+                    <div class="bg-emerald-50 rounded-lg p-4">
+                        <h4 class="font-bold text-emerald-800 mb-2">💡 Rekomendasi:</h4>
+                        <p class="text-emerald-700">${recommendation}</p>
+                    </div>
+                </div>
+            `;
+            
+            // Visual celebration for good results
+            if (percentage >= 60) {
+                showVisualCelebration(finalResults);
+                playVisualFeedback('success', finalResults);
+            }
+        }
+        
+        function restartModule() {
+            playSound('click');
+            currentSection = 0;
+            currentSlide = 0;
+            currentQuestion = 0;
+            studentName = '';
+            quizScore = 0;
+            quizAnswers = [];
+            activity1Completed = false;
+            activity2Completed = false;
+            activity1Levels = {
+                easy: false,
+                medium: false,
+                hard: false
+            };
+            activity2Scenarios = {
+                school: false,
+                shopping: false,
+                travel: false
+            };
+            
+            // Hide all sections
+            for (let i = 0; i <= 7; i++) {
+                document.getElementById(`s${i}`).classList.add('hidden');
+            }
+            
+            // Show first section
+            document.getElementById('s0').classList.remove('hidden');
+            
+            // Reset form
+            document.getElementById('studentName').value = '';
+            
+            // Reset progress
+            updateProgress();
+            
+            // Reset activity buttons
+            document.getElementById('activity1NextBtn').disabled = true;
+            document.getElementById('activity1NextBtn').classList.add('opacity-50', 'cursor-not-allowed');
+            document.getElementById('activity2NextBtn').disabled = true;
+            document.getElementById('activity2NextBtn').classList.add('opacity-50', 'cursor-not-allowed');
+        }
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            updateProgress();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a8d8b2e4fa5f54',t:'MTc1NzEwODAyMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
